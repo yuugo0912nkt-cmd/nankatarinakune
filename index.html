@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なんか足りなくね</title>
+<meta name="claude:search" content="日々少しずつ書き足していく個人ウェブサイトの土台。トップページ、お知らせ一覧、ページ一覧、このサイトについて、やりたいことリストの画面があり、上部メニューで切り替える。生成りの紙に深緑と茶の線、マッチの火のロゴが特徴の、ブログやホームページのひな形。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: 手描きの線のような、のんびりした個人サイト
+   IDEA ロゴと同じ「紙に描いた一本の道」。実線＝もうあるもの、点線＝まだ足りないもの
+   PICTURE トップにロゴを大きく。次に足すものは茶色の点線で囲む
+   COLOUR 生成りの紙 #f7f3ec、深緑 #2f583d、茶 #7a5f4c、マッチの火の橙 #be5327（ロゴから採色、昼夜共通）
+   TYPE Zen Maru Gothic（見出し）+ Noto Sans JP（本文）
+   LAYOUT PCは左に名前と一言、右にロゴ。下にお知らせとページ。スマホは名前、ロゴ、中身の順に縦一列 */
+:root{color-scheme:light;--bg:#f7f3ec;--ink:#24302a;--green:#2f583d;--sub:#6b5a4d;--brown:#7a5f4c;--line:#e3dbcf;--soft:#efe8dc;--acc:#be5327}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.8 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{color:var(--green);font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;line-height:1.25;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:20px}
+.logo{color:var(--green)}
+.logo i{width:4px;height:20px;border-radius:2px;background:var(--brown);display:block;position:relative;transform:rotate(-12deg);margin:6px 4px 0}
+.logo i::before{content:"";position:absolute;left:-4px;top:-12px;width:12px;height:14px;background:var(--acc);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+nav a{text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--soft)}
+nav a[aria-current=page]{background:var(--green);color:var(--bg)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,56px)}
+.hero img{width:100%;height:auto;display:block}
+.counts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:15px;color:var(--sub)}
+.counts span{display:inline-flex;align-items:center;gap:8px}
+.counts b{width:26px;border-top:4px solid var(--green);border-radius:2px}
+.counts b.d{border-top:4px dashed var(--brown)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:900;word-break:keep-all;overflow-wrap:anywhere;line-height:1.15}
+.hero p{margin:10px 0 0;color:var(--sub);font-size:17px;max-width:40em}
+.hero .catch{font-size:clamp(18px,2vw,21px);line-height:1.9;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.catch strong,.catch .nw{white-space:nowrap}
+.catch strong{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.35em;color:var(--acc);padding:0 .1em;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--acc) 22%,transparent) 62%)}
+.catch strong.g{color:var(--green);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--green) 20%,transparent) 62%)}
+@media(max-width:480px){.hero .catch{font-size:17px}.catch strong{font-size:1.15em}}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;border-bottom:4px solid var(--green);border-radius:0 0 2px 2px;padding-bottom:8px}
+.sec-h h2{font-size:26px;font-weight:700}
+.more{font-size:14px;font-weight:500;text-decoration:none;color:var(--acc);white-space:nowrap}
+.news{list-style:none;margin:0;padding:0}
+.news li{border-bottom:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 18px;padding:14px 0;text-decoration:none}
+.news time{font-variant-numeric:tabular-nums;color:var(--sub);font-size:14px;white-space:nowrap;padding-top:2px}
+.news a:hover strong{color:var(--acc)}
+.news strong{font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));gap:14px}
+.card{display:block;text-decoration:none;background:var(--soft);border-radius:16px;padding:18px 20px;min-height:120px}
+.card:hover{background:color-mix(in srgb,var(--acc) 10%,var(--soft))}
+.card h3{font-size:19px;margin-bottom:6px}
+.card p{margin:0;color:var(--sub);font-size:15px;line-height:1.7}
+.card.add{background:transparent;border:3px dashed var(--brown);color:var(--sub)}
+.article{max-width:44em}
+.article h1{font-size:clamp(30px,4.4vw,44px);font-weight:900;margin-bottom:8px}
+.article .meta{color:var(--sub);font-size:14px;margin-bottom:28px}
+.article p{margin:0 0 1.2em}
+.prog{height:10px;border-radius:5px;border:2px dashed var(--brown);overflow:hidden;margin-bottom:20px}
+.prog i{display:block;height:100%;background:var(--green)}
+.wish{list-style:none;margin:0;padding:0}
+.wish li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.wish b{flex:none;width:26px;height:26px;border-radius:50%;border:3px dashed var(--brown)}
+.wish li.done b{border:3px solid var(--green);background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23f7f3ec' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat}
+.wish li.done span{color:var(--sub)}
+.wish em{margin-left:auto;font-style:normal;font-size:13px;color:var(--acc);font-weight:700;white-space:nowrap}
+.members{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(10em,1fr));gap:12px}
+.members li{background:var(--soft);border-radius:14px;padding:16px 18px;font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:19px;color:var(--green)}
+.back{display:inline-block;margin-top:28px;font-weight:500;color:var(--acc);text-decoration:none}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+.empty{color:var(--sub);padding:18px 0}
+footer{border-top:4px dashed var(--brown);margin-top:clamp(28px,4vw,56px);background:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:28px;font-size:14px;color:var(--sub)}
+@media(max-width:760px){.cols,.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:480px;margin:0 auto}}
+@media(max-width:600px){nav a{padding:6px 10px;font-size:14px}.news a{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home"><i></i><span id="siteName">なんか足りなくね</span></a>
+    <nav id="nav">
+      <a href="#home">ホーム</a>
+      <a href="#news">お知らせ</a>
+      <a href="#pages">ページ一覧</a>
+      <a href="#wish">やりたいこと</a>
+      <a href="#about">このサイトについて</a>
+    </nav>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <span id="footName">なんか足りなくね</span></span>
+    <span>少しずつ書き足していくサイトです</span>
+  </div>
+</footer>
+
+<script>
+{
+/* ===============================================
+   ここを書き換えるだけで更新できます
+   - お知らせを足す: NEWS のいちばん上に1行足す
+   - ページを足す:   PAGES に1つ足す（id は英数字とハイフン）
+   =============================================== */
+const SITE = {
+  name: "なんか|足りなくね",  // | のところで改行する            // サイトの名前（仮）
+  catch: "この世界には|「**何かが足りない**」が|多い気がする。\n{そんな**足りないピースを埋めたい**、}|という思いから|作られた|チームです。", // ひとこと（**で囲むと強調、| は改行してもいい場所、\n は必ず改行、{ } の中は改行しない）
+  about: [
+    "このサイトは、「このチームは何をやっているの？」「何を目指しているの？」ということを、みんなに知ってもらうためのサイトです。",
+    "自分たちのやりたいこと、実際にやったことを、ここにどんどん残していきます。"
+  ]
+};
+
+const NEWS = [
+  { date: "2026-12-10", title: "サイトを作りました", body: ["ひとまず土台ができました。ここから少しずつ中身を足していきます。"] }
+];
+
+const PAGES = [
+  { id: "profile", title: "自己紹介", summary: "ウェルビーイング学部3期生の4人でやっています。",
+    body: ["ウェルビーイング学部3期生です。", "メンバーは4人です。"],
+    members: ["中田優冴", "名生ひなか", "林栞那", "井上未由希"] },
+  { id: "goal", title: "目標・目指しているところ", summary: "4人で目指していること。", body: ["ここにチームの目標や、目指しているところを書きます。（見本の文章です）"] },
+  { id: "log", title: "やってみたこと", summary: "試したことの記録。", body: ["やってみたこと、うまくいったこと、いかなかったことを残していくページの見本です。"] }
+];
+
+// やりたいことリスト: 1行足すだけで増える。できたら done: true にする
+const WISH = [
+  { text: "4人でサイトを作る", done: true },
+  { text: "ウェルビーイングWeekの一部であるＢフェスで場を作りたい", done: false },
+  { text: "実際に外でもワークショップを開きたい", done: false }
+];
+/* =============================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = d => { const [y, m, dd] = d.split("-").map(Number); return `${y}.${String(m).padStart(2, "0")}.${String(dd).padStart(2, "0")}`; };
+const paras = arr => arr.map(p => `<p>${esc(p)}</p>`).join("");
+const news = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+const view = document.getElementById("view");
+
+const plainName = SITE.name.replace("|", "");
+document.getElementById("siteName").textContent = plainName;
+document.getElementById("footName").textContent = plainName;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const newsList = items => items.length
+  ? `<ul class="news">${items.map(n => `<li><a href="#news-${esc(n.date)}-${news.indexOf(n)}"><time>${fmt(n.date)}</time><strong>${esc(n.title)}</strong></a></li>`).join("")}</ul>`
+  : `<p class="empty">まだお知らせはありません。</p>`;
+
+const pageCards = (withAdd) => `<div class="cards">${PAGES.map(p => `<a class="card" href="#page-${esc(p.id)}"><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p></a>`).join("")}${withAdd ? `<div class="card add"><h3>次のページ</h3><p>思いついたらここに増えていきます。</p></div>` : ""}</div>`;
+
+const views = {
+  home: () => `
+    <section class="wrap band hero">
+      <div><h1>${esc(SITE.name).replace("|", "<wbr>")}</h1><p class="catch">${esc(SITE.catch).split("**").map((t, i) => i % 2 ? `<strong class="${i === 1 ? "a" : "g"}">${t}</strong>` : t).join("").replaceAll("|", "<wbr>").replaceAll("\n", "<br>").replaceAll("{", '<span class="nw">').replaceAll("}", "</span>")}</p>
+        <div class="counts"><span><b></b>お知らせ ${news.length}件</span><span><b></b>ページ ${PAGES.length}つ</span><span><b class="d"></b>まだ足りないもの、募集中</span></div></div>
+      <img src="logo.png" alt="なんか足りなくねのロゴ。深緑の線と茶色の点線が、地球・太陽・花・ちょうちょ・うずまきをつなぎ、ところどころにマッチの火がともっている" width="700" height="634">
+    </section>
+    <section class="wrap cols">
+      <div><div class="sec-h"><h2>お知らせ</h2><a class="more" href="#news">すべて見る</a></div>${newsList(news.slice(0, 4))}</div>
+      <div><div class="sec-h"><h2>ページ</h2><a class="more" href="#pages">一覧へ</a></div>${pageCards(false)}</div>
+    </section>
+    <p class="wrap note">ページの中には、まだ見本の文章のところがあります。中身が決まったら差し替えます。</p>`,
+  news: () => `<section class="wrap band"><div class="sec-h"><h2>お知らせ</h2></div>${newsList(news)}</section>`,
+  pages: () => `<section class="wrap band"><div class="sec-h"><h2>ページ一覧</h2></div>${pageCards(true)}</section>`,
+  wish: () => {
+    const done = WISH.filter(w => w.done).length;
+    return `<section class="wrap band article"><h1>やりたいことリスト</h1>
+    <div class="meta">${WISH.length}個のうち ${done}個できた</div>
+    <div class="prog"><i style="width:${WISH.length ? Math.round(done / WISH.length * 100) : 0}%"></i></div>
+    <ul class="wish">${WISH.map(w => `<li class="${w.done ? "done" : ""}"><b aria-hidden="true"></b><span>${esc(w.text)}</span>${w.done ? `<em>できた</em>` : ""}</li>`).join("")}</ul>
+    
+    <a class="back" href="#home">ホームへ戻る</a></section>`;
+  },
+  about: () => `<section class="wrap band article"><h1>このサイトについて</h1>${paras(SITE.about)}<a class="back" href="#home">ホームへ戻る</a></section>`
+};
+
+const notFound = () => `<section class="wrap band article"><h1>ページが見つかりません</h1><p>まだ作っていないページかもしれません。</p><a class="back" href="#home">ホームへ戻る</a></section>`;
+
+const render = () => {
+  const h = (location.hash || "#home").slice(1);
+  let html, tab = h;
+  if (views[h]) html = views[h]();
+  else if (h.startsWith("page-")) {
+    const p = PAGES.find(x => "page-" + x.id === h);
+    tab = "pages";
+    html = p ? `<article class="wrap band article"><h1>${esc(p.title)}</h1><div class="meta">${esc(p.summary)}</div>${paras(p.body)}${p.members ? `<ul class="members">${p.members.map(m => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}<a class="back" href="#pages">ページ一覧へ戻る</a></article>` : notFound();
+  } else if (h.startsWith("news-")) {
+    const i = Number(h.split("-").pop());
+    const n = news[i];
+    tab = "news";
+    html = n ? `<article class="wrap band article"><h1>${esc(n.title)}</h1><div class="meta"><time>${fmt(n.date)}</time></div>${paras(n.body)}<a class="back" href="#news">お知らせ一覧へ戻る</a></article>` : notFound();
+  } else { html = notFound(); tab = ""; }
+  view.innerHTML = html;
+  for (const a of document.querySelectorAll("#nav a")) {
+    if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  window.scrollTo(0, 0);
+};
+
+window.addEventListener("hashchange", render);
+render();
+}
+</script>
+</body>
+</html>
