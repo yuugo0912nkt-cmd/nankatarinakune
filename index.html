@@ -89,13 +89,13 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .author::before,.author::after{content:"";width:40px;height:1px;background:rgb(255 255 255/.3)}
 
 /* 右パネル */
-.topbar{display:flex;justify-content:flex-end;gap:10px}
+.topbar{display:flex;justify-content:flex-end;gap:10px}.topbar .about-pill{margin-right:auto}
 .topbar .pill{padding:6px 6px 6px 16px}
 .community{width:15rem;border-radius:1.5rem;padding:18px 20px;align-self:flex-end}
 .community h3{font-size:15px;margin-bottom:4px}
 .community p{margin:0;font-size:12px;line-height:1.7;color:rgb(255 255 255/.6)}
 .features{border-radius:2.5rem;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.feat{border-radius:1.5rem;padding:18px;display:block}
+.feat{border-radius:1.5rem;padding:16px 18px;display:block}
 .feat h3{font-size:15px;margin:14px 0 4px}
 .feat p{margin:0;font-size:12px;color:rgb(255 255 255/.6);line-height:1.7}
 .wide{grid-column:1/-1;border-radius:1.5rem;padding:12px;display:flex;align-items:center;gap:16px}
@@ -173,7 +173,8 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
 .spot span b{font-weight:500}.spot span i{font-style:normal}
 @media(max-width:480px){.spot span{font-size:11px;padding:2px 9px}}
 .hint{font-size:12px;color:rgb(255 255 255/.5);text-align:center;margin-top:6px}
-.right .logo-map{width:min(100%,440px,calc(100vh - 470px));flex:none}
+.right .logo-map{width:min(100%,720px,calc((100vh - 330px) * 1.1));flex:none}
+.right .spot span{font-size:13px;padding:5px 14px}
 .right .mapwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
 .center .logo-map{width:min(78vw,320px);margin-bottom:10px}
 .center .plain{display:none}
@@ -232,13 +233,10 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
 
     <div class="right">
       <div class="topbar">
+        <a class="pill liquid-glass pop about-pill" href="#about">このサイトについて<span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
         <a class="pill liquid-glass pop" href="#news"><span id="newsCount">お知らせ</span><span class="ic"><svg><use href="#i-arrow"/></svg></span></a>
         <button class="ic liquid-glass pop js-menu" style="width:44px;height:44px" aria-label="メニューをひらく" aria-haspopup="true" aria-expanded="false" aria-controls="menu"><svg><use href="#i-spark"/></svg></button>
       </div>
-      <a class="community liquid-glass pop" href="#about">
-        <h3>このサイトについて</h3>
-        <p>チームが何をやっていて、何を目指しているのかを知ってもらうためのサイトです。</p>
-      </a>
       <div class="mapwrap"><div class="logo-map"></div><p class="hint">ロゴの絵を押すと、そのページへ飛べるよ</p></div>
       <div class="features liquid-glass">
         <a class="feat liquid-glass pop" href="#wish">
@@ -251,11 +249,6 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
           <span class="ic"><svg><use href="#i-book"/></svg></span>
           <h3>やってみたこと</h3>
           <p>試したこと、うまくいったこと、いかなかったことの記録。</p>
-        </a>
-        <a class="wide liquid-glass" href="#news">
-          <span class="thumb"><img class="logo-w" src="logo.png" alt=""></span>
-          <span><h3 id="latestTitle"></h3><p id="latestDate"></p></span>
-          <span class="ic liquid-glass pop"><svg><use href="#i-plus"/></svg></span>
         </a>
       </div>
     </div>
@@ -332,8 +325,6 @@ $("catch").innerHTML = esc(SITE.catch).split("**").map((t, i) => i % 2 ? `<stron
 $("newsCount").textContent = `お知らせ ${news.length}件`;
 $("wishSummary").textContent = `${WISH.length}個のうち ${done}個できた`;
 $("wishBar").style.width = pct + "%";
-$("latestTitle").textContent = news[0] ? news[0].title : "お知らせ";
-$("latestDate").textContent = news[0] ? `最新のお知らせ ・ ${fmt(news[0].date)}` : "まだありません";
 $("year").textContent = new Date().getFullYear();
 
 // 下の中身（ここに並ぶ順番がメニューの順番）
