@@ -155,6 +155,11 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
 .menu ol svg{width:16px;height:16px;opacity:.5}
 @media(max-width:480px){.menu ol small{display:none}}
 
+.legend{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;max-width:34em}
+.legend a{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:12px;color:rgb(255 255 255/.85);white-space:nowrap}
+.legend b{font-weight:500;color:#fff}
+.legend i{font-style:normal;color:rgb(255 255 255/.5)}
+.legend-cap{width:100%;font-size:11px;letter-spacing:.1em;color:rgb(255 255 255/.5);margin-bottom:2px}
 /* ===== ロゴの絵を押すと飛べる ===== */
 .logo-map{position:relative;display:block;margin:0 auto;aspect-ratio:700/634}
 .logo-map>img{width:100%;height:100%;display:block}
@@ -209,8 +214,8 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
       <div class="center">
         <img class="logo-w plain" src="logo.png" alt="なんか足りなくねのロゴ">
         <div class="logo-map"></div>
-        <p class="hint">ロゴの絵を押すと、そのページへ飛べるよ</p>
         <h1 id="title"></h1>
+        <ul class="legend" id="legend" aria-label="ロゴの絵の行き先"></ul>
         <a class="btn liquid-glass-strong" href="#news">のぞいてみる<span class="dot"><svg><use href="#i-down"/></svg></span></a>
         <div class="chips">
           <a class="liquid-glass pop" href="#profile">ウェルビーイング学部3期生</a>
@@ -355,6 +360,8 @@ document.querySelectorAll(".logo-map").forEach(m => {
   m.innerHTML = `<img class="logo-w" src="logo.png" alt="なんか足りなくねのロゴ">` + MOTIFS.map((t, i) =>
     `<a class="spot" href="#${esc(t.to)}" style="left:${t.x}%;top:${t.y}%;--d:${(i * .5).toFixed(1)}s" aria-label="${esc(t.name)}：${esc(titleOf(t.to))}へ"><span><b>${esc(t.name)}</b><i> → ${esc(titleOf(t.to))}</i></span></a>`).join("");
 });
+
+$("legend").innerHTML = `<li class="legend-cap">ロゴの絵を押すと、ここへ飛べるよ</li>` + MOTIFS.map(t => `<li><a class="liquid-glass pop" href="#${esc(t.to)}"><b>${esc(t.name)}</b><i>→</i>${esc(titleOf(t.to))}</a></li>`).join("");
 
 // ロゴのメニュー
 const ITEMS = [{ id: "home", title: "ホーム", en: "Top" }, ...SECTIONS];
