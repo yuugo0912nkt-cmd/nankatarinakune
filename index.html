@@ -72,7 +72,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .pill svg{width:16px;height:16px}
 
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 0}
-.center>img{width:clamp(110px,14vw,150px);height:auto;object-fit:contain;margin-bottom:22px}
+.center .plain{width:clamp(110px,14vw,150px);height:auto;object-fit:contain;margin-bottom:22px}
 .center h1{font-size:clamp(44px,8.5vw,84px);letter-spacing:-.05em;line-height:1.08;word-break:keep-all}
 .center h1 em{display:inline-block}
 .btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:8px 8px 8px 24px;font-weight:500;margin-top:34px;transition:transform .2s}
@@ -94,7 +94,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .community{width:15rem;border-radius:1.5rem;padding:18px 20px;align-self:flex-end}
 .community h3{font-size:15px;margin-bottom:4px}
 .community p{margin:0;font-size:12px;line-height:1.7;color:rgb(255 255 255/.6)}
-.features{margin-top:auto;border-radius:2.5rem;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.features{border-radius:2.5rem;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .feat{border-radius:1.5rem;padding:18px;display:block}
 .feat h3{font-size:15px;margin:14px 0 4px}
 .feat p{margin:0;font-size:12px;color:rgb(255 255 255/.6);line-height:1.7}
@@ -154,7 +154,26 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
 .menu ol small{font-size:12px;color:rgb(255 255 255/.5)}
 .menu ol svg{width:16px;height:16px;opacity:.5}
 @media(max-width:480px){.menu ol small{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== ロゴの絵を押すと飛べる ===== */
+.logo-map{position:relative;display:block;margin:0 auto;aspect-ratio:700/634}
+.logo-map>img{width:100%;height:100%;display:block}
+.spot{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:1}
+.spot::before{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid rgb(255 255 255/.35);background:rgb(255 255 255/.04);animation:ping 2.6s ease-out infinite;animation-delay:var(--d,0s)}
+.spot:hover::before,.spot:focus-visible::before{animation:none;border-color:rgb(255 255 255/.9);background:rgb(255 255 255/.12);backdrop-filter:blur(2px);transform:scale(1.08);box-shadow:0 0 24px rgb(255 255 255/.35)}
+.spot span{position:absolute;top:100%;margin-top:6px;white-space:nowrap;font-size:12px;border-radius:999px;padding:4px 12px;background:rgb(20 20 20/.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 1px 1px rgb(255 255 255/.15);opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.spot:hover span,.spot:focus-visible span{opacity:1;transform:none}
+.spot:focus-visible{outline:none}
+@keyframes ping{0%{transform:scale(.7);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+.spot span b{font-weight:500}.spot span i{font-style:normal}
+@media(hover:none){.spot span{opacity:.85;transform:none;font-size:11px;padding:1px 9px;margin-top:2px}.spot span i{display:none}}
+.hint{font-size:12px;color:rgb(255 255 255/.5);text-align:center;margin-top:6px}
+.right .logo-map{width:min(100%,440px,calc(100vh - 470px));flex:none}
+.right .mapwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.center .logo-map{width:min(78vw,320px);margin-bottom:10px}
+.center .plain{display:none}
+@media(min-width:1024px){.center .logo-map,.center .hint{display:none}.center .plain{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -188,7 +207,9 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
       </div>
 
       <div class="center">
-        <img class="logo-w" src="logo.png" alt="なんか足りなくねのロゴ">
+        <img class="logo-w plain" src="logo.png" alt="なんか足りなくねのロゴ">
+        <div class="logo-map"></div>
+        <p class="hint">ロゴの絵を押すと、そのページへ飛べるよ</p>
         <h1 id="title"></h1>
         <a class="btn liquid-glass-strong" href="#news">のぞいてみる<span class="dot"><svg><use href="#i-down"/></svg></span></a>
         <div class="chips">
@@ -214,6 +235,7 @@ footer{text-align:center;padding:10px 16px 40px;font-size:12px;color:rgb(255 255
         <h3>このサイトについて</h3>
         <p>チームが何をやっていて、何を目指しているのかを知ってもらうためのサイトです。</p>
       </a>
+      <div class="mapwrap"><div class="logo-map"></div><p class="hint">ロゴの絵を押すと、そのページへ飛べるよ</p></div>
       <div class="features liquid-glass">
         <a class="feat liquid-glass pop" href="#wish">
           <span class="ic"><svg><use href="#i-wand"/></svg></span>
@@ -318,6 +340,21 @@ const SECTIONS = [
   { id: "about", title: "このサイトについて", en: "About this site", html: paras(SITE.about) }
 ];
 $("content").innerHTML = SECTIONS.map(s => `<section class="sec liquid-glass-strong" id="${esc(s.id)}"><div class="label">${esc(s.en)}</div><h2>${esc(s.title)}</h2>${s.html}${toTop}</section>`).join("");
+
+
+// ロゴの絵（花・地球・太陽…）を押すと飛べる。x, y はロゴ画像の中の位置（%）
+const MOTIFS = [
+  { name: "花", to: "profile", x: 24.3, y: 45.4 },
+  { name: "地球", to: "goal", x: 73.3, y: 28.4 },
+  { name: "太陽", to: "wish", x: 77.1, y: 52.0 },
+  { name: "ちょうちょ", to: "log", x: 57.9, y: 85.2 },
+  { name: "うずまき", to: "news", x: 89.7, y: 75.4 }
+];
+const titleOf = id => (SECTIONS.find(s => s.id === id) || {}).title || id;
+document.querySelectorAll(".logo-map").forEach(m => {
+  m.innerHTML = `<img class="logo-w" src="logo.png" alt="なんか足りなくねのロゴ">` + MOTIFS.map((t, i) =>
+    `<a class="spot" href="#${esc(t.to)}" style="left:${t.x}%;top:${t.y}%;--d:${(i * .5).toFixed(1)}s" aria-label="${esc(t.name)}：${esc(titleOf(t.to))}へ"><span><b>${esc(t.name)}</b><i> → ${esc(titleOf(t.to))}</i></span></a>`).join("");
+});
 
 // ロゴのメニュー
 const ITEMS = [{ id: "home", title: "ホーム", en: "Top" }, ...SECTIONS];
